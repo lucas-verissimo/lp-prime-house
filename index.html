@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prime House - Steakhouse &amp; Pub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D4AF37", // Gold/Copper
+                        "primary-hover": "#B8962E",
+                        "background-light": "#F9FAFB", // Light mode background (fallback, though mostly dark theme requested)
+                        "background-dark": "#0F0F0F", // Dark mode main background
+                        "surface-dark": "#1A1A1A", // Slightly lighter dark for cards
+                        "surface-light": "#FFFFFF",
+                        "text-gold": "#E5C564",
+                    },
+                    fontFamily: {
+                        display: ["'Playfair Display'", "serif"],
+                        body: ["'Lato'", "sans-serif"],
+                        cinzel: ["'Cinzel'", "serif"],
+                    },
+                    backgroundImage: {
+                        'smoke-pattern': "url('https://images.unsplash.com/photo-1536411396596-af7f94463770?q=80&w=2574&auto=format&fit=crop')",
+                        'wood-texture': "url('https://images.unsplash.com/photo-1588665039130-9b6c0032e3b2?q=80&w=2670&auto=format&fit=crop')",
+                        'steak-bg': "url('https://images.unsplash.com/photo-1544025162-d76690b67f11?q=80&w=2670&auto=format&fit=crop')",
+                    }
+                },
+            },
+        };
+    </script>
+<style>html { scroll-behavior: smooth; }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F0F0F; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37; 
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gold-border {
+            border-image: linear-gradient(to right, #bf953f, #fcf6ba, #b38728) 1;
+        }
+    </style>
+</head>
+<body class="font-body bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200 antialiased selection:bg-primary selection:text-black">
+<nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-primary/20 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<div class="flex-shrink-0 flex items-center">
+<div class="flex flex-col items-center justify-center">
+<!-- <span class="font-cinzel font-bold text-2xl text-primary tracking-widest leading-none">PRIME</span>
+<span class="font-cinzel text-xs text-white tracking-[0.4em] leading-none mt-1">HOUSE</span> -->
+<a href="/"><img src="./logo.webp" alt="Logo Prime House" class="w-20 h-20"></a>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="ml-10 flex items-baseline space-x-8">
+<a class="text-white hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#home">Início</a>
+<a class="text-white hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#about">Sobre</a>
+<a class="text-white hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#menu">Menu</a>
+<a class="text-white hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#contact">Contato</a>
+</div>
+</div>
+<div>
+<a class="bg-primary hover:bg-primary-hover text-black font-bold py-2 px-6 rounded-sm transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(212,175,55,0.4)] flex items-center gap-2" href="https://wa.me/5531983952556" target="_blank">
+<span class="material-icons text-sm">restaurant</span>
+                        Reservar
+                    </a>
+</div>
+</div>
+</div>
+</nav>
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<img alt="Premium grilled steak with embers" class="w-full h-full object-cover fixed top-0 left-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWysRlC1IPL9kAYYMNUBhkL8528MU8oO6HK6sVLMIOFJgTAEz8pZC1kAmZoclbL2B91addtv02NOXvh8yhbD5Jvpy5da6jYM862X2WmbsmoFBODBgMY-8UMyemy4bLhEt5PH7Zv18KunPD1rxYcvSKp_QH-3m2AXF0gHuhZEZiBbB6md9bG7g2Vv3dqdyZRDvJSMHtVjDJs06pshATvMwN5GvaXr-Pe6HfU-KGhMBfgIPp03EnDJesWPjzr9-lD4TwVD0GkN6UY8k"/>
+<div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-background-dark/95 w-full h-full"></div>
+<div class="absolute inset-0 bg-black/40 w-full h-full"></div>
+</div>
+<div class="absolute top-0 w-full h-full z-10 pointer-events-none overflow-hidden">
+<div class="absolute top-0 right-1/4 w-96 h-96 bg-amber-600/10 rounded-full blur-[120px] mix-blend-screen animate-pulse"></div>
+<div class="absolute bottom-0 left-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-[120px] mix-blend-screen animate-pulse delay-700"></div>
+</div>
+<div class="relative z-20 text-center px-4 max-w-5xl mx-auto pt-24">
+<h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary mb-6 leading-tight drop-shadow-2xl">
+            MAIS QUE UM PUB,<br/>
+<span class="block mt-2">O SEU NOVO DESTINO.</span>
+</h1>
+<p class="text-white text-lg md:text-2xl font-light font-body mb-12 max-w-3xl mx-auto drop-shadow-lg tracking-wide">
+            A régua do Happy Hour subiu. Carnes no ponto e chopp impecável. Você merece mais!
+        </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<a class="group relative px-10 py-5 bg-gradient-to-r from-primary to-[#b38728] overflow-hidden rounded-sm text-black font-extrabold text-lg shadow-[0_0_25px_rgba(212,175,55,0.5)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(212,175,55,0.7)] border border-yellow-400/30" href="https://wa.me/5531983952556" target="_blank">
+<span class="relative z-10 flex items-center justify-center gap-3">
+<i class="fab fa-whatsapp text-2xl"></i> 
+                    RESERVAR VIA WHATSAPP
+                    <span class="material-icons group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</span>
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</a>
+</div>
+</div>
+<div class="absolute bottom-0 w-full h-40 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent z-10"></div>
+</section>
+<section class="py-20 bg-background-light dark:bg-background-dark relative" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="order-2 lg:order-1">
+<div class="relative pl-6 border-l-4 border-primary mb-8">
+<h2 class="font-display text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-2">
+                            Esqueça a <span class="text-primary italic">pressa.</span>
+</h2>
+<p class="text-gray-600 dark:text-gray-400 text-lg">Viva uma experiência única de sabor.</p>
+</div>
+<p class="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed text-lg">
+                        Você é nosso convidado especial para viver uma experiência única de sabor, qualidade e excelência! Reúna os amigos, traga a família e venha celebrar com a gente.
+                    </p>
+<ul class="space-y-6">
+<li class="flex items-start">
+<span class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary">restaurant_menu</span>
+</span>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">Cortes Selecionados</h4>
+<p class="text-gray-500 dark:text-gray-400">Ancho, Picanha, Contra Filé e porções impecáveis.</p>
+</div>
+</li>
+<li class="flex items-start">
+<span class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary">sports_bar</span>
+</span>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">Chopp Trincando</h4>
+<p class="text-gray-500 dark:text-gray-400">A temperatura perfeita para acompanhar seu prato.</p>
+</div>
+</li>
+<li class="flex items-start">
+<span class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary">diamond</span>
+</span>
+<div>
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">Ambiente Sofisticado</h4>
+<p class="text-gray-500 dark:text-gray-400">Decoração rústica moderna e acolhedora.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="order-1 lg:order-2 relative group">
+<div class="absolute -inset-2 bg-gradient-to-r from-primary to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative rounded-lg overflow-hidden shadow-2xl border border-gray-800">
+<img alt="Cozy Pub Interior" class="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8JsulmUIm7cZcwD_jcBYVOs0GX-zaI1pIXbVf1ysrSjrKlTS7kBTVXOdr57FuTMaH9HFzsxMQvC30RpXSo5GarixJ0evnQToqpjIav4s1rhsBb6pqqq-ZQHtqg8xF2Q0SYQGn5fVJLESYfpuo12HMbb5vy5Ut_Pkk5l7nyKTEZjrFDtkcirjQLibmja6ZhtLgLU6r6cV39ZTRtGRid2A_Wa48SEHXc4U6NZPUNxPt-2sETtAkUGfbmQHbeWg5j7aoR-R-gPiPGAo"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent">
+<p class="text-primary font-display text-xl italic">"Qualidade extrema é o nosso padrão"</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-surface-dark relative overflow-hidden" id="menu">
+<div class="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full filter blur-3xl"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-orange-600/5 rounded-full filter blur-3xl"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="text-center mb-16">
+<span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Nosso Padrão</span>
+<h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">
+                    CORTES NOBRES &amp; <span class="text-primary">QUALIDADE EXTREMA</span>
+</h2>
+<div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group relative bg-background-dark dark:bg-[#151515] p-8 rounded-lg border border-gray-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons text-6xl text-primary">restaurant</span>
+</div>
+<div class="w-14 h-14 bg-gradient-to-br from-primary to-[#8a6e1f] rounded-lg flex items-center justify-center mb-6 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-black text-2xl font-bold">set_meal</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 font-display">Cortes Nobres</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Ancho, Picanha, Contra Filé servidos no ponto perfeito que você desejar.
+                    </p>
+</div>
+<div class="group relative bg-background-dark dark:bg-[#151515] p-8 rounded-lg border border-gray-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons text-6xl text-primary">local_bar</span>
+</div>
+<div class="w-14 h-14 bg-gradient-to-br from-primary to-[#8a6e1f] rounded-lg flex items-center justify-center mb-6 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-black text-2xl font-bold">sports_bar</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 font-display">Chopp Artesanal</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Uma seleção rigorosa de chopps sempre na temperatura ideal para refrescar.
+                    </p>
+</div>
+<div class="group relative bg-background-dark dark:bg-[#151515] p-8 rounded-lg border border-gray-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons text-6xl text-primary">chair</span>
+</div>
+<div class="w-14 h-14 bg-gradient-to-br from-primary to-[#8a6e1f] rounded-lg flex items-center justify-center mb-6 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-black text-2xl font-bold">weekend</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 font-display">Ambiente Premium</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Design moderno e rústico pensado para o seu conforto e bem-estar.
+                    </p>
+</div>
+<div class="group relative bg-background-dark dark:bg-[#151515] p-8 rounded-lg border border-gray-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons text-6xl text-primary">workspace_premium</span>
+</div>
+<div class="w-14 h-14 bg-gradient-to-br from-primary to-[#8a6e1f] rounded-lg flex items-center justify-center mb-6 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-black text-2xl font-bold">hotel_class</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 font-display">Excelência Total</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Qualidade extrema não é exceção, é o nosso padrão diário.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<section class="relative py-24 bg-fixed bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbDjCcq9V1wSb-AQ4x_vrivPdzuOg6kUDuxYXz6Pusge-_al25fxPwP5zXHMOk8U1SBuhZoDFpER3jwjedfk_KVwDgCDvhAzBzc7Dg5XY6A9f3W474miUGLUTcbFpGToLVsGrJkKpshWF_UFqUVHh55_YMnQYBb6zuHDlzHbjBnY58k3YzrfbZdaqc1zel9dffxsUxMceVAExkq91sbfi6um2nZG6Ty_f_QniGyMaIqne3IIfVYtm7qITLmLKJaGFaHnb-qKzb58s');">
+<div class="absolute inset-0 bg-black/70"></div>
+<div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+<h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+                EXPERIMENTE O <span class="text-primary italic">MELHOR</span>
+</h2>
+<p class="text-xl text-gray-200 mb-8 font-light">
+                Venha conhecer o Prime House e transforme sua noite.
+            </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<a class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-sm text-black bg-primary hover:bg-white hover:text-black transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.5)]" href="https://wa.me/5531983952556" target="_blank">
+<span class="material-symbols-outlined mr-2">calendar_today</span>
+                    FAZER RESERVA
+                </a>
+<a class="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-base font-bold rounded-sm text-white hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-sm" href="https://www.instagram.com/primehousecontagem" target="_blank">
+<span class="material-symbols-outlined mr-2">photo_camera</span>
+                    VER INSTAGRAM
+                </a>
+</div>
+</div>
+</section>
+<section class="py-16 bg-background-light dark:bg-[#121212] border-t border-gray-800">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-gradient-to-r from-gray-900 to-black rounded-2xl shadow-2xl p-8 md:p-12 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-800">
+<div class="flex flex-col items-center justify-center p-4">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">calendar_month</span>
+<h3 class="text-white font-bold text-lg mb-1">Funcionamento</h3>
+<p class="text-gray-400">Terça a Domingo</p>
+</div>
+<div class="flex flex-col items-center justify-center p-4">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">schedule</span>
+<h3 class="text-white font-bold text-lg mb-1">Horário</h3>
+<p class="text-gray-400">A partir das 18 horas</p>
+</div>
+<a href="https://maps.app.goo.gl/Mr1RB8fSsS5trqTb7" target="_blank" class="hover:text-primary transition-colors">
+<div class="flex flex-col items-center justify-center p-4">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">location_on</span>
+<h3 class="text-white font-bold text-lg mb-1">Localização</h3>
+<p class="text-gray-400">Av. Cruzeiro do Sul, 825<br/>Jardim Riacho</p>
+</div>
+</a>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-black text-white pt-16 pb-8 border-t border-gray-900" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+<div class="flex flex-col items-center md:items-start">
+<div class="mb-6">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-cinzel font-bold text-3xl text-primary tracking-widest leading-none">PRIME</span>
+<span class="font-cinzel text-xs text-white tracking-[0.4em] leading-none mt-1">HOUSE</span>
+</div>
+</div>
+<p class="text-gray-500 text-sm text-center md:text-left leading-relaxed">
+                        Excelência em carnes nobres e o melhor ambiente da cidade. Sua experiência gastronômica começa aqui.
+                    </p>
+</div>
+<div class="flex flex-col items-center">
+<h4 class="text-primary font-bold tracking-wider mb-6">MENU RÁPIDO</h4>
+<ul class="space-y-3 text-center">
+<li><a class="text-gray-400 hover:text-primary transition-colors" href="#home">Início</a></li>
+<li><a class="text-gray-400 hover:text-primary transition-colors" href="#about">Sobre Nós</a></li>
+<li><a class="text-gray-400 hover:text-primary transition-colors" href="#menu">Nossos Cortes</a></li>
+<li><a class="text-gray-400 hover:text-primary transition-colors" href="https://wa.me/5531983952556" target="_blank">Reservas</a></li>
+</ul>
+</div>
+<div class="flex flex-col items-center md:items-end">
+<h4 class="text-primary font-bold tracking-wider mb-6">CONTATO</h4>
+<ul class="space-y-3 text-center md:text-right">
+<li>
+<a class="flex items-center justify-center md:justify-end gap-2 text-gray-400 hover:text-white group" href="https://www.instagram.com/primehousecontagem" target="_blank">
+<span class="group-hover:text-primary transition-colors">@primehousecontagem</span>
+<i class="fab fa-instagram text-xl"></i>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-center md:justify-end gap-2 text-gray-400 hover:text-white group" href="https://wa.me/5531983952556" target="_blank">
+<span class="group-hover:text-primary transition-colors">(31) 98395-2556</span>
+<i class="fab fa-whatsapp text-xl"></i>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+<p>© 2026 Prime House. Todos os direitos reservados.</p>
+<div class="mt-4 md:mt-0 flex space-x-4">
+<a class="hover:text-gray-400" href="#">Privacidade</a>
+<a class="hover:text-gray-400" href="#">Termos</a>
+</div>
+</div>
+</div>
+</footer>
+<script crossorigin="anonymous" src="https://kit.fontawesome.com/a076d05399.js"></script>
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" referrerpolicy="no-referrer" rel="stylesheet"/>
+<script>
+        // Simple Intersection Observer for fade-in animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('section > div').forEach(el => {
+                el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body></html>
