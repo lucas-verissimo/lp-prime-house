@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* ===========================
+   Design Tokens (Tailwind v4)
+   =========================== */
+@theme inline {
+  --color-primary: #D4AF37;
+  --color-primary-hover: #B8962E;
+  --color-background-dark: #0F0F0F;
+  --color-surface-dark: #1A1A1A;
+  --color-text-gold: #E5C564;
+
+  --font-display: var(--font-playfair-display), serif;
+  --font-body: var(--font-lato), sans-serif;
+  --font-cinzel: var(--font-cinzel-font), serif;
+}
+
+/* ===========================
+   Base Styles
+   =========================== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* ===========================
+   Utility Classes
+   =========================== */
+.text-glow {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border {
+  border-image: linear-gradient(to right, #bf953f, #fcf6ba, #b38728) 1;
+}
+
+/* Hide scrollbar for category nav */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
